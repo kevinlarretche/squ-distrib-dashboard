@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQU Intelligence — AUDIO HOUSE · Week 18, 2026</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap">
+<style>
+  :root {
+    --paper:    #F5F1EA;
+    --paper-2:  #EBE5D8;
+    --paper-3:  #FFFCF7;
+    --ink:      #16140F;
+    --ink-2:    #3A3730;
+    --ink-3:    #807A72;
+    --rule:     rgba(22,20,15,0.08);
+    --rule-2:   rgba(22,20,15,0.14);
+    --teal:     #00A88A;
+    --teal-ink: #006B57;
+    --teal-bg:  rgba(0,168,138,0.10);
+    --teal-bg-2:rgba(0,168,138,0.18);
+    --gold:     #B69770;
+    --gold-bg:  rgba(182,151,112,0.14);
+    --burgundy: #8B3A3A;
+    --burgundy-bg: rgba(139,58,58,0.10);
+    --plum:     #5C3B5C;
+    --plum-bg:  rgba(92,59,92,0.10);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'General Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100%;
+  }
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(rgba(22,20,15,0.025) 1px, transparent 1px),
+      radial-gradient(rgba(22,20,15,0.018) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 36px 28px 80px; }
+
+  h1, h2, h3 { letter-spacing: -0.03em; font-weight: 600; color: var(--ink); }
+  .surface { background: var(--paper-3); border: 1px solid var(--rule); border-radius: 4px; }
+
+  /* ── Brand bar ───────────────────────────────── */
+  .brand-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 22px; margin-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap; gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-logo {
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-logo svg { width: 100%; height: 100%; display: block; }
+  .brand-logo .logo-teal     { fill: var(--teal); }
+  .brand-logo .logo-contrast { fill: var(--ink); }
+  .brand-name { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .brand-name .dim { color: var(--ink-3); font-weight: 500; margin-left: 6px; }
+  .period-sub { font-size: 11px; font-weight: 500; color: var(--ink-3); margin-top: 4px; }
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 500;
+    padding: 7px 12px; border: 1px solid var(--rule-2);
+    border-radius: 999px; color: var(--ink-2);
+    background: var(--paper-3);
+  }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px rgba(0,168,138,0.12);
+  }
+
+  /* ── KPI grid ───────────────────────────────── */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 12px; margin-bottom: 28px;
+  }
+  .kpi {
+    padding: 16px 18px;
+    background: var(--paper-3); border: 1px solid var(--rule);
+    border-radius: 4px; position: relative;
+    display: flex; flex-direction: column; gap: 4px;
+    min-height: 132px;
+  }
+  .kpi-dot {
+    position: absolute; top: 14px; right: 14px;
+    width: 5px; height: 5px; border-radius: 50%;
+  }
+  .kpi-label {
+    font-size: 10.5px; font-weight: 500;
+    color: var(--ink-3); margin-bottom: 4px;
+  }
+  .kpi-value {
+    font-size: 32px; font-weight: 600;
+    line-height: 1; letter-spacing: -0.03em;
+    color: var(--ink);
+    display: flex; align-items: baseline; gap: 2px;
+  }
+  .kpi-value .unit { font-size: 14px; font-weight: 500; color: var(--teal); margin-left: 2px; }
+  .kpi-prev { font-size: 10.5px; color: var(--ink-3); font-weight: 500; margin-top: 2px; }
+  .kpi-delta {
+    font-size: 11px; font-weight: 600; margin-top: 4px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .kpi-delta.up   { color: var(--teal-ink); }
+  .kpi-delta.down { color: var(--burgundy); }
+  .kpi-sub {
+    font-size: 10.5px; color: var(--ink-3); margin-top: auto;
+    padding-top: 4px;
+  }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 700px)  { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ── Hero ──────────────────────────────────── */
+  .hero {
+    padding: 26px 28px;
+    background: var(--paper-3);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--teal);
+    border-radius: 4px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 600; color: var(--teal-ink);
+    margin-bottom: 14px;
+  }
+  .hero-eyebrow .gold-dot {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--gold);
+  }
+  .hero-headline {
+    font-size: 19px; font-weight: 600;
+    line-height: 1.45; letter-spacing: -0.02em;
+    color: var(--ink); margin-bottom: 14px;
+  }
+  .hero-rec {
+    font-size: 13.5px; color: var(--ink-2); line-height: 1.7;
+    padding-top: 14px; border-top: 1px solid var(--rule);
+  }
+  .hero-rec strong { color: var(--ink); font-weight: 600; }
+
+  /* ── Sections ──────────────────────────────── */
+  .sec-label-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 14px; gap: 12px; flex-wrap: wrap;
+  }
+  .sec-label {
+    font-size: 11px; font-weight: 500;
+    color: var(--ink-3);
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .sec-label .gold-dot {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--gold);
+  }
+  .sec-label-sub { font-size: 11px; color: var(--ink-3); font-style: italic; }
+  .section-gap { margin-bottom: 28px; }
+
+  /* ── Prioritized actions ───────────────────── */
+  .pa-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .pa {
+    position: relative;
+    padding: 20px 22px 18px;
+    background: var(--paper-3);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    display: flex; flex-direction: column; gap: 12px;
+    min-height: 230px;
+  }
+  .pa-corner-dot {
+    position: absolute; top: 16px; right: 16px;
+    width: 7px; height: 7px; border-radius: 50%;
+  }
+  .pa-title {
+    font-size: 14px; font-weight: 600; line-height: 1.45;
+    color: var(--ink); padding-right: 22px; letter-spacing: -0.01em;
+  }
+  .pa-body {
+    font-size: 12.5px; color: var(--ink-2); line-height: 1.6;
+  }
+  .pa-body strong { color: var(--ink); font-weight: 600; }
+  .pa-tags {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-top: auto; padding-top: 6px;
+  }
+  .tag {
+    font-size: 10px; font-weight: 600;
+    padding: 4px 9px; border-radius: 3px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase; line-height: 1;
+  }
+  .tag-pri-high   { background: var(--burgundy-bg); color: var(--burgundy); }
+  .tag-pri-medium { background: var(--gold-bg);     color: var(--gold); }
+  .tag-pri-low    { background: var(--teal-bg);     color: var(--teal-ink); }
+  .tag-owner-buyer    { background: rgba(22,20,15,0.06); color: var(--ink); }
+  .tag-owner-floor    { background: rgba(22,20,15,0.06); color: var(--ink); }
+  .tag-owner-training { background: rgba(22,20,15,0.06); color: var(--ink); }
+  .tag-owner-marketing{ background: rgba(22,20,15,0.06); color: var(--ink); }
+  @media (max-width: 1100px) { .pa-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ── Split row ─────────────────────────────── */
+  .split-row {
+    display: grid; grid-template-columns: 2fr 1fr;
+    gap: 14px;
+  }
+  .split-card, .revenue-card {
+    padding: 22px 24px;
+    background: var(--paper-3);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .revenue-card { border-left: 3px solid var(--gold); display: flex; flex-direction: column; }
+  .split-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
+  }
+  .split-title {
+    font-size: 11px; font-weight: 500;
+    color: var(--ink-3);
+  }
+  .split-legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink-2); flex-wrap: wrap; }
+  .split-legend .legend-dot {
+    display: inline-block; width: 8px; height: 8px;
+    border-radius: 50%; margin-right: 6px;
+    vertical-align: middle;
+  }
+  .stacked-bar {
+    display: flex; height: 14px; border-radius: 2px; overflow: hidden;
+    gap: 2px; margin-bottom: 12px;
+  }
+  .split-foot { font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+  .revenue-label { font-size: 11px; font-weight: 500; color: var(--ink-3); margin-bottom: 12px; }
+  .revenue-value { font-size: 44px; font-weight: 600; color: var(--ink); line-height: 1; letter-spacing: -0.04em; }
+  .revenue-prev { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; }
+  .revenue-foot { font-size: 11.5px; color: var(--ink-3); margin-top: auto; padding-top: 12px; line-height: 1.55; }
+  @media (max-width: 900px) { .split-row { grid-template-columns: 1fr; } }
+
+  /* ── Top questions ─────────────────────────── */
+  .questions { padding: 8px 0; }
+  .q-row {
+    display: flex; gap: 18px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .q-row:last-child { border-bottom: none; }
+  .q-rank {
+    font-size: 22px; font-weight: 600; color: var(--ink-3);
+    min-width: 30px; line-height: 1.3; letter-spacing: -0.04em;
+    font-feature-settings: 'tnum';
+  }
+  .q-body { flex: 1; }
+  .q-text {
+    font-size: 14px; font-weight: 500;
+    color: var(--ink); line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .q-meta {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    font-size: 11.5px;
+  }
+  .q-count { color: var(--ink-3); font-weight: 500; }
+  .q-mini-tag {
+    font-size: 10px; font-weight: 600;
+    padding: 3px 8px; border-radius: 3px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    line-height: 1;
+  }
+  .q-trend-up   { background: var(--burgundy-bg); color: var(--burgundy); }
+  .q-trend-flat { background: rgba(22,20,15,0.06); color: var(--ink-3); }
+  .q-trend-new  { background: var(--plum-bg); color: var(--plum); }
+  .q-ai-good  { background: var(--teal-bg); color: var(--teal-ink); }
+  .q-ai-bad   { background: var(--burgundy-bg); color: var(--burgundy); }
+  .q-brand {
+    background: rgba(22,20,15,0.04); color: var(--ink-2);
+    border: 1px solid var(--rule);
+  }
+
+  /* ── Brands table ──────────────────────────── */
+  .table-wrap { overflow-x: auto; }
+  table.brands {
+    width: 100%; border-collapse: collapse;
+    background: var(--paper-3);
+  }
+  table.brands th {
+    text-align: left;
+    font-size: 10.5px; font-weight: 500;
+    color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  table.brands th.center, table.brands td.center { text-align: center; }
+  table.brands tr.brand-row {
+    cursor: pointer;
+    transition: background 0.15s ease;
+    border-bottom: 1px solid var(--rule);
+  }
+  table.brands tr.brand-row:hover { background: var(--paper-2); }
+  table.brands tr.brand-row:last-child { border-bottom: none; }
+  table.brands td { padding: 16px 18px; vertical-align: middle; }
+  .health-dot {
+    display: inline-block; width: 8px; height: 8px;
+    border-radius: 50%; margin-right: 10px;
+    vertical-align: middle;
+  }
+  .brand-name-cell { font-weight: 600; color: var(--ink); }
+  .brand-tier { font-size: 10.5px; color: var(--ink-3); margin-top: 2px; font-weight: 500; }
+  .scans-num { font-weight: 600; color: var(--teal-ink); }
+  .conv-num  { font-weight: 600; color: var(--ink); }
+  .conv-pct  { font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
+  .rev-num   { font-weight: 600; color: var(--ink); }
+  .rev-num.warn { color: var(--gold); }
+  .rev-num.bad  { color: var(--burgundy); }
+  .insight-text { color: var(--ink-2); font-size: 12.5px; }
+  .chev-cell { color: var(--ink-3); width: 32px; }
+
+  /* ── Filters & detail ──────────────────────── */
+  .filters {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .filter-btn {
+    background: transparent; border: 1px solid var(--rule-2);
+    color: var(--ink-2);
+    padding: 8px 14px; border-radius: 4px;
+    font-size: 12.5px; font-weight: 500;
+    cursor: pointer;
+    font-family: 'General Sans', sans-serif;
+    transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .filter-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+  .back-btn {
+    background: transparent; border: 1px solid var(--rule-2);
+    color: var(--ink); padding: 8px 14px; border-radius: 4px;
+    font-size: 12.5px; font-weight: 500;
+    cursor: pointer; font-family: 'General Sans', sans-serif;
+    margin-bottom: 18px;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .back-btn:hover { background: var(--ink); color: var(--paper); }
+
+  .view { transition: opacity 0.25s ease; }
+  .view.hidden { display: none; }
+  .brand-detail-card { display: none; margin-bottom: 16px; }
+  .brand-detail-card.visible { display: block; animation: fadeUp 0.3s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .bdc {
+    padding: 28px 32px;
+    background: var(--paper-3);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .bdc-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 16px; flex-wrap: wrap; gap: 14px;
+  }
+  .bdc-title-row {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .bdc-title { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+  .bdc-status {
+    font-size: 10.5px; font-weight: 600; padding: 4px 10px;
+    border-radius: 3px; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .bdc-status-healthy { background: var(--teal-bg); color: var(--teal-ink); }
+  .bdc-status-watch   { background: var(--gold-bg); color: var(--gold); }
+  .bdc-status-critical{ background: var(--burgundy-bg); color: var(--burgundy); }
+  .bdc-meta {
+    display: flex; gap: 22px; font-size: 13px; color: var(--ink-2);
+    flex-wrap: wrap;
+  }
+  .bdc-meta strong { color: var(--ink); font-weight: 600; }
+  .bdc-reason {
+    font-size: 13px; color: var(--ink-2); font-style: italic;
+    margin: 8px 0 18px; line-height: 1.65;
+    padding-left: 14px; border-left: 2px solid var(--rule-2);
+  }
+  .bdc-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 18px; margin-top: 22px; padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+  .bdc-col-head {
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px;
+  }
+  .bdc-lead { font-size: 13.5px; color: var(--ink); line-height: 1.6; margin-bottom: 12px; font-weight: 500; }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    font-size: 11.5px; font-weight: 500; padding: 5px 10px;
+    border-radius: 3px;
+    background: var(--paper-2); color: var(--ink-2);
+    border: 1px solid var(--rule);
+  }
+  .pill.pain { background: var(--burgundy-bg); color: var(--burgundy); border-color: transparent; }
+  .pill.upsell { background: var(--teal-bg); color: var(--teal-ink); border-color: transparent; }
+  .pill.win { background: var(--gold-bg); color: var(--gold); border-color: transparent; }
+  .bdc-section { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--rule); }
+  .bdc-summary {
+    font-size: 13px; color: var(--ink-2); line-height: 1.7;
+    margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 800px) { .bdc-grid, .kpi-grid { grid-template-columns: 1fr; } }
+
+  /* ── Footer ────────────────────────────────── */
+  .footer {
+    margin-top: 50px; padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--ink-3);
+    flex-wrap: wrap; gap: 8px;
+  }
+  .footer a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .footer a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+
+  <!-- Brand bar -->
+  <div class="brand-bar">
+    <div class="brand">
+      <div class="brand-logo" aria-label="SQU">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="505 840 290 325">
+          <path class="logo-teal" d="M741.49,951.21L667.5,989.6c-20.01,10.38-40.96,13.83-55.71,8.35c-22.21-8.25-18.6-31.27-0.04-45.39c38.02-28.92,103.18-40.76,147.29-24.51c5.37,1.97,10.15,4.26,14.37,6.81l36.71-19.06c-9.18-9.04-21.87-16.84-37.97-22.76c-66.42-24.47-165.71-7.94-221.78,36.91c-51.44,41.16-48.63,91.86,3.5,118.84l73.99-38.38c20.01-10.38,40.96-13.83,55.71-8.35c22.21,8.25,18.6,31.27,0.04,45.39c-38.02,28.92-103.18,40.76-147.29,24.51c-5.37-1.97-10.15-4.26-14.37-6.81l-36.71,19.06c9.18,9.04,21.87,16.84,37.97,22.76c66.42,24.47,165.71,7.94,221.78-36.91C796.42,1028.9,793.62,978.19,741.49,951.21z"/>
+          <path class="logo-contrast" d="M626.92,1132.99l158.84-90.88c2.3-1.31,4.49-0.22,4.43,2.3c-0.41,15.94-9.84,33.35-28.79,49.69c-33.23,28.65-86.51,46.04-134.91,46.72C622.85,1140.86,623.17,1135.14,626.92,1132.99z"/>
+          <path class="logo-teal"     d="M691.03,1152.52l85.25-48.78c1.23-0.71,2.41-0.12,2.38,1.23c-0.22,8.55-5.28,17.9-15.45,26.67c-17.83,15.38-46.43,24.71-72.41,25.07C688.84,1156.74,689.01,1153.67,691.03,1152.52z"/>
+          <path class="logo-contrast" d="M668.43,867.01l-158.84,90.88c-2.3,1.31-4.49,0.22-4.43-2.3c0.41-15.94,9.84-33.35,28.79-49.69c33.23-28.65,86.51-46.04,134.91-46.72C672.5,859.14,672.19,864.86,668.43,867.01z"/>
+          <path class="logo-teal"     d="M604.32,847.48l-85.25,48.78c-1.23,0.71-2.41,0.12-2.38,1.23c0.22,8.55,5.28,17.9,15.45,26.67c17.83,15.38,46.43,24.71,72.41,25.07C606.51,843.26,606.34,846.33,604.32,847.48z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">SQU Intelligence <span class="dim">· AUDIO HOUSE</span></div>
+        <div class="period-sub">Hong Kong flagship · Week 18 · May 4 — May 11, 2026</div>
+      </div>
+    </div>
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      <span>System live · 2,387 in-store conversations this week</span>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════ -->
+  <!-- DASHBOARD VIEW                             -->
+  <!-- ═════════════════════════════════════════ -->
+  <div id="dashboard-view" class="view">
+
+    <!-- KPI grid -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span class="kpi-dot" style="background: var(--teal);"></span>
+        <div class="kpi-label">Total scans</div>
+        <div class="kpi-value">2,387</div>
+        <div class="kpi-prev">was 1,412</div>
+        <div class="kpi-delta up">▲ 69% WoW</div>
+        <div class="kpi-sub">Across 24 SKUs, 5 brands</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-dot" style="background: var(--teal);"></span>
+        <div class="kpi-label">AI resolution</div>
+        <div class="kpi-value">87<span class="unit">%</span></div>
+        <div class="kpi-prev">was 81%</div>
+        <div class="kpi-delta up">▲ 6 pts WoW</div>
+        <div class="kpi-sub">2,077 resolved without staff</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-dot" style="background: var(--gold);"></span>
+        <div class="kpi-label">Attach rate</div>
+        <div class="kpi-value">23<span class="unit">%</span></div>
+        <div class="kpi-prev">was 18%</div>
+        <div class="kpi-delta up">▲ 5 pts WoW</div>
+        <div class="kpi-sub">Cross-brand baskets</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-dot" style="background: var(--teal);"></span>
+        <div class="kpi-label">Staff deflection</div>
+        <div class="kpi-value">68<span class="unit">%</span></div>
+        <div class="kpi-prev">was 54%</div>
+        <div class="kpi-delta up">▲ 14 pts WoW</div>
+        <div class="kpi-sub">Floor team freed for closing</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-dot" style="background: var(--gold);"></span>
+        <div class="kpi-label">Buy intent</div>
+        <div class="kpi-value">847</div>
+        <div class="kpi-prev">was 392</div>
+        <div class="kpi-delta up">▲ 116% WoW</div>
+        <div class="kpi-sub">52% CTR · ~€72k revenue</div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="gold-dot"></span>
+        This week's biggest change
+      </div>
+      <div class="hero-headline">
+        Customers asking about JBL are 4× more likely to leave without buying than customers asking about Sonos.
+        Price-anchoring on the floor is hurting attach rate. Customers see JBL as the budget option, then bounce
+        when they realize Sonos is "only" €100 more for the better ecosystem.
+      </div>
+      <div class="hero-rec">
+        <strong>Recommendation:</strong> move the JBL Boombox 3 next to the Sonos Move 2 instead of the JBL wall.
+        Use a side-by-side comparison shelf-talker that frames JBL as "outdoor companion" and Sonos as "whole-home."
+        Estimated lift: <strong>+€7k/month in basket value</strong> based on this week's traffic.
+      </div>
+    </div>
+
+    <!-- Prioritized actions -->
+    <div class="section-gap">
+      <div class="sec-label-row">
+        <span class="sec-label"><span class="gold-dot"></span>Prioritized actions</span>
+        <span class="sec-label-sub">Ranked by impact</span>
+      </div>
+      <div class="pa-grid">
+
+        <div class="pa">
+          <span class="pa-corner-dot" style="background: var(--burgundy);"></span>
+          <div class="pa-title">Drop the Beoplay H95 from the floor.</div>
+          <div class="pa-body">
+            <strong>41 scans, 2% conversion</strong> over the past 4 weeks.
+            Customers consistently choose Bose QC Ultra (€499 vs €899).
+            Free up shelf space and move B&O focus to speakers, which are converting at 19%.
+          </div>
+          <div class="pa-tags">
+            <span class="tag tag-pri-high">High</span>
+            <span class="tag tag-owner-buyer">Buying</span>
+          </div>
+        </div>
+
+        <div class="pa">
+          <span class="pa-corner-dot" style="background: var(--burgundy);"></span>
+          <div class="pa-title">Train the floor team on Devialet Phantom setup before Saturday.</div>
+          <div class="pa-body">
+            <strong>47 customers</strong> asked if Phantom II works with Apple HomePod, Sonos, or AirPlay 2.
+            Floor associates couldn't answer in 18 of those, customer left without buying.
+            Run a 30-minute briefing with the Devialet rep this week.
+          </div>
+          <div class="pa-tags">
+            <span class="tag tag-pri-high">High</span>
+            <span class="tag tag-owner-training">Staff training</span>
+          </div>
+        </div>
+
+        <div class="pa">
+          <span class="pa-corner-dot" style="background: var(--gold);"></span>
+          <div class="pa-title">Promote the Sonos Era 300 in the window display.</div>
+          <div class="pa-body">
+            <strong>Highest scan-to-buy</strong> of any product in the store this month (31%).
+            Customers explicitly mention Atmos and spatial audio. Give it floor real estate
+            and feature it in this weekend's window rotation.
+          </div>
+          <div class="pa-tags">
+            <span class="tag tag-pri-medium">Medium</span>
+            <span class="tag tag-owner-marketing">Marketing</span>
+          </div>
+        </div>
+
+        <div class="pa">
+          <span class="pa-corner-dot" style="background: var(--gold);"></span>
+          <div class="pa-title">Add a head-to-head card by the soundbar wall.</div>
+          <div class="pa-body">
+            <strong>23 customers</strong> compared Sonos Arc and Devialet Dione before deciding.
+            They're doing the work the staff should be doing. A printed comparison card
+            (room size, price, Atmos, ecosystem) would close the gap and signal expertise.
+          </div>
+          <div class="pa-tags">
+            <span class="tag tag-pri-medium">Medium</span>
+            <span class="tag tag-owner-floor">Floor</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Split: brand mix + revenue -->
+    <div class="section-gap">
+      <div class="split-row">
+        <div class="split-card">
+          <div class="split-head">
+            <span class="split-title">Brand mix this week</span>
+            <div class="split-legend">
+              <span><span class="legend-dot" style="background: var(--teal);"></span>Sonos 38%</span>
+              <span><span class="legend-dot" style="background: var(--gold);"></span>Devialet 24%</span>
+              <span><span class="legend-dot" style="background: var(--plum);"></span>Bose 18%</span>
+              <span><span class="legend-dot" style="background: var(--burgundy);"></span>JBL 14%</span>
+              <span><span class="legend-dot" style="background: var(--ink-3);"></span>B&O 6%</span>
+            </div>
+          </div>
+          <div class="stacked-bar">
+            <div style="width: 38%; background: var(--teal);"></div>
+            <div style="width: 24%; background: var(--gold);"></div>
+            <div style="width: 18%; background: var(--plum);"></div>
+            <div style="width: 14%; background: var(--burgundy);"></div>
+            <div style="width: 6%;  background: var(--ink-3);"></div>
+          </div>
+          <div class="split-foot">
+            Share of in-store conversations by brand. Sonos and Devialet dominate intent.
+            B&O punches below its shelf real estate, customers love the look but balk at the price-to-feature ratio.
+            Worth re-evaluating B&O floor space at next quarterly review.
+          </div>
+        </div>
+        <div class="revenue-card">
+          <div class="revenue-label">Est. revenue impact</div>
+          <div class="revenue-value">€72k</div>
+          <div class="revenue-prev">was €33k</div>
+          <div class="revenue-foot">
+            Based on 847 buy-intent signals this week, average basket of €425, and a 20% in-store conversion rate.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top questions -->
+    <div class="section-gap">
+      <div class="sec-label-row">
+        <span class="sec-label"><span class="gold-dot"></span>Top questions this week</span>
+      </div>
+      <div class="surface questions">
+        <div class="q-row">
+          <div class="q-rank">1</div>
+          <div class="q-body">
+            <div class="q-text">"What's the difference between Sonos Era 300 and Devialet Mania for a 30 sqm flat?"</div>
+            <div class="q-meta">
+              <span class="q-count">156× asked</span>
+              <span class="q-mini-tag q-trend-up">▲ Up 42%</span>
+              <span class="q-mini-tag q-ai-good">AI resolved 142/156</span>
+              <span class="q-mini-tag q-brand">Cross-brand</span>
+            </div>
+          </div>
+        </div>
+        <div class="q-row">
+          <div class="q-rank">2</div>
+          <div class="q-body">
+            <div class="q-text">"Do you have the JBL Boombox 3 in stock today?"</div>
+            <div class="q-meta">
+              <span class="q-count">98× asked</span>
+              <span class="q-mini-tag q-trend-up">▲ Up 31%</span>
+              <span class="q-mini-tag q-ai-good">AI resolved 91/98</span>
+              <span class="q-mini-tag q-brand">JBL</span>
+            </div>
+          </div>
+        </div>
+        <div class="q-row">
+          <div class="q-rank">3</div>
+          <div class="q-body">
+            <div class="q-text">"Will the Phantom work with my existing Apple HomePod setup?"</div>
+            <div class="q-meta">
+              <span class="q-count">47× asked</span>
+              <span class="q-mini-tag q-trend-new">✦ New</span>
+              <span class="q-mini-tag q-ai-bad">AI resolved 12/47</span>
+              <span class="q-mini-tag q-brand">Devialet</span>
+            </div>
+          </div>
+        </div>
+        <div class="q-row">
+          <div class="q-rank">4</div>
+          <div class="q-body">
+            <div class="q-text">"Can I trade in my old Bose for a Sonos?"</div>
+            <div class="q-meta">
+              <span class="q-count">38× asked</span>
+              <span class="q-mini-tag q-trend-new">✦ New</span>
+              <span class="q-mini-tag q-ai-good">AI resolved 35/38</span>
+              <span class="q-mini-tag q-brand">Store-wide</span>
+            </div>
+          </div>
+        </div>
+        <div class="q-row">
+          <div class="q-rank">5</div>
+          <div class="q-body">
+            <div class="q-text">"Do you offer financing on the Beosound A9?"</div>
+            <div class="q-meta">
+              <span class="q-count">29× asked</span>
+              <span class="q-mini-tag q-trend-flat">Flat</span>
+              <span class="q-mini-tag q-ai-good">AI resolved 28/29</span>
+              <span class="q-mini-tag q-brand">B&O</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brands overview -->
+    <div class="section-gap">
+      <div class="sec-label-row">
+        <span class="sec-label"><span class="gold-dot"></span>Brand performance</span>
+        <span class="sec-label-sub">Click a brand to drill in</span>
+      </div>
+      <div class="surface table-wrap">
+        <table class="brands">
+          <thead>
+            <tr>
+              <th>Brand</th>
+              <th class="center">Scans</th>
+              <th class="center">Buy intent</th>
+              <th class="center">Conversion</th>
+              <th class="center">Est. revenue</th>
+              <th>Top insight</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="brand-row" data-brand="0">
+              <td>
+                <span class="health-dot" style="background: var(--teal);"></span>
+                <div style="display:inline-block; vertical-align:middle;">
+                  <div class="brand-name-cell">Sonos</div>
+                  <div class="brand-tier">Mid-Premium · 6 SKUs</div>
+                </div>
+              </td>
+              <td class="center"><span class="scans-num">907</span></td>
+              <td class="center"><span class="conv-num">324</span><div class="conv-pct">36% CTR</div></td>
+              <td class="center"><span class="conv-num">28%</span></td>
+              <td class="center"><span class="rev-num">€29k</span></td>
+              <td><span class="insight-text">Era 300 is the floor MVP, customers self-educate via the AI. Move it to the window display.</span></td>
+              <td class="chev-cell">→</td>
+            </tr>
+            <tr class="brand-row" data-brand="1">
+              <td>
+                <span class="health-dot" style="background: var(--teal);"></span>
+                <div style="display:inline-block; vertical-align:middle;">
+                  <div class="brand-name-cell">Devialet</div>
+                  <div class="brand-tier">Premium · 5 SKUs</div>
+                </div>
+              </td>
+              <td class="center"><span class="scans-num">573</span></td>
+              <td class="center"><span class="conv-num">182</span><div class="conv-pct">32% CTR</div></td>
+              <td class="center"><span class="conv-num">19%</span></td>
+              <td class="center"><span class="rev-num">€22k</span></td>
+              <td><span class="insight-text">High intent, but staff-knowledge gap on HomePod compatibility kills 18 conversions/week.</span></td>
+              <td class="chev-cell">→</td>
+            </tr>
+            <tr class="brand-row" data-brand="2">
+              <td>
+                <span class="health-dot" style="background: var(--teal);"></span>
+                <div style="display:inline-block; vertical-align:middle;">
+                  <div class="brand-name-cell">Bose</div>
+                  <div class="brand-tier">Premium · 5 SKUs</div>
+                </div>
+              </td>
+              <td class="center"><span class="scans-num">429</span></td>
+              <td class="center"><span class="conv-num">203</span><div class="conv-pct">47% CTR</div></td>
+              <td class="center"><span class="conv-num">31%</span></td>
+              <td class="center"><span class="rev-num">€13k</span></td>
+              <td><span class="insight-text">QC Ultra Headphones is your most-converting SKU at this store. Repeat the play with QC Earbuds.</span></td>
+              <td class="chev-cell">→</td>
+            </tr>
+            <tr class="brand-row" data-brand="3">
+              <td>
+                <span class="health-dot" style="background: var(--burgundy);"></span>
+                <div style="display:inline-block; vertical-align:middle;">
+                  <div class="brand-name-cell">JBL</div>
+                  <div class="brand-tier">Mid · 4 SKUs</div>
+                </div>
+              </td>
+              <td class="center"><span class="scans-num">334</span></td>
+              <td class="center"><span class="conv-num">87</span><div class="conv-pct">26% CTR</div></td>
+              <td class="center"><span class="conv-num">8%</span></td>
+              <td class="center"><span class="rev-num bad">€4k</span></td>
+              <td><span class="insight-text">Customers anchor on JBL as "the cheap option" and walk to Sonos. Move adjacent, reframe.</span></td>
+              <td class="chev-cell">→</td>
+            </tr>
+            <tr class="brand-row" data-brand="4">
+              <td>
+                <span class="health-dot" style="background: var(--gold);"></span>
+                <div style="display:inline-block; vertical-align:middle;">
+                  <div class="brand-name-cell">Bang &amp; Olufsen</div>
+                  <div class="brand-tier">Luxury · 4 SKUs</div>
+                </div>
+              </td>
+              <td class="center"><span class="scans-num">144</span></td>
+              <td class="center"><span class="conv-num">51</span><div class="conv-pct">35% CTR</div></td>
+              <td class="center"><span class="conv-num">14%</span></td>
+              <td class="center"><span class="rev-num warn">€4.5k</span></td>
+              <td><span class="insight-text">Customers admire B&O design, balk at price relative to Devialet. Headphones SKU is dead weight.</span></td>
+              <td class="chev-cell">→</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═════════════════════════════════════════ -->
+  <!-- BRAND DETAIL VIEW                          -->
+  <!-- ═════════════════════════════════════════ -->
+  <div id="brand-view" class="view hidden">
+    <button class="back-btn" onclick="showDashboard()">← Back to dashboard</button>
+    <div class="filters" id="filters"></div>
+
+    <!-- Brand 0: Sonos -->
+    <div class="brand-detail-card" data-brand="0">
+      <div class="bdc">
+        <div class="bdc-head">
+          <div>
+            <div class="bdc-title-row">
+              <span class="bdc-title">Sonos</span>
+              <span class="bdc-status bdc-status-healthy">Healthy</span>
+            </div>
+            <div class="bdc-meta">
+              <span>Scans <strong>907</strong></span>
+              <span>Buy intent <strong>324</strong></span>
+              <span>Conversion <strong>28%</strong></span>
+              <span>Revenue <strong>€29k</strong></span>
+              <span>Top SKU <strong>Era 300</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="bdc-reason">
+          The strongest brand in the store right now. Customers come pre-educated, the ecosystem story
+          (multi-room, AirPlay, voice) sells itself. Era 300 alone is generating 31% of Sonos buy intent.
+        </div>
+
+        <div class="bdc-grid">
+          <div>
+            <div class="bdc-col-head">What's working</div>
+            <div class="bdc-lead">Spatial audio + multi-room is a closing line that staff don't even need to deliver.</div>
+            <div class="pill-list">
+              <span class="pill win">Era 300 Atmos demo wins customers</span>
+              <span class="pill win">Cross-product upsell, Era → Sub Mini</span>
+              <span class="pill win">Trade-in program drives switchers from Bose</span>
+            </div>
+          </div>
+          <div>
+            <div class="bdc-col-head">What to fix</div>
+            <div class="bdc-lead">A handful of friction points, all addressable this week.</div>
+            <div class="pill-list">
+              <span class="pill pain">Sonos Five looks dated next to Era 300, customers ask why both exist</span>
+              <span class="pill pain">Move 2 stock-out kills 14 conversions this week</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bdc-section">
+          <div class="bdc-col-head">Cross-brand signals</div>
+          <div class="pill-list" style="margin-top: 8px;">
+            <span class="pill upsell">38 customers compared Era 300 to Devialet Mania (Sonos won 64%)</span>
+            <span class="pill upsell">23 customers compared Sonos Arc to Devialet Dione before buying</span>
+          </div>
+        </div>
+
+        <div class="bdc-summary">
+          Sonos is the brand that doesn't need help, but it's also the brand whose floor space could
+          double without diminishing returns. Discontinue Sonos Five locally, keep Era 100/300 + Move 2 + Arc + Sub Mini.
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand 1: Devialet -->
+    <div class="brand-detail-card" data-brand="1">
+      <div class="bdc">
+        <div class="bdc-head">
+          <div>
+            <div class="bdc-title-row">
+              <span class="bdc-title">Devialet</span>
+              <span class="bdc-status bdc-status-healthy">Healthy</span>
+            </div>
+            <div class="bdc-meta">
+              <span>Scans <strong>573</strong></span>
+              <span>Buy intent <strong>182</strong></span>
+              <span>Conversion <strong>19%</strong></span>
+              <span>Revenue <strong>€22k</strong></span>
+              <span>Top SKU <strong>Phantom II 98 dB</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="bdc-reason">
+          High intent, high basket value, but the conversion ceiling is staff-shaped, not product-shaped.
+          47 customers this week asked questions floor associates couldn't answer; 18 of them left without buying.
+        </div>
+
+        <div class="bdc-grid">
+          <div>
+            <div class="bdc-col-head">What's working</div>
+            <div class="bdc-lead">When customers hear it, they want it. The product sells itself in the listening room.</div>
+            <div class="pill-list">
+              <span class="pill win">Phantom listening demo closes 4 of 5 in-room sessions</span>
+              <span class="pill win">Mania travels well as a "second speaker" upsell</span>
+              <span class="pill win">MoMA/design narrative resonates with HK buyers</span>
+            </div>
+          </div>
+          <div>
+            <div class="bdc-col-head">What to fix</div>
+            <div class="bdc-lead">Knowledge gaps and price-objection patterns are predictable and trainable.</div>
+            <div class="pill-list">
+              <span class="pill pain">HomePod / AirPlay 2 compatibility unclear to staff (47 asks)</span>
+              <span class="pill pain">Phantom I 103 dB confused with Phantom II 98 dB on the floor</span>
+              <span class="pill pain">Customers ask for in-home demo before committing, not always offered</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bdc-section">
+          <div class="bdc-col-head">Recommended action</div>
+          <div class="pill-list" style="margin-top: 8px;">
+            <span class="pill upsell">30-min product training with Devialet rep this week, focus on iOS ecosystem</span>
+            <span class="pill upsell">Relabel Phantom I and Phantom II shelf-talkers with use-case (not just dB)</span>
+            <span class="pill upsell">Standard offer of in-home demo at €0 within the 30km radius</span>
+          </div>
+        </div>
+
+        <div class="bdc-summary">
+          Devialet has more headroom than any brand in the store. Closing the staff-knowledge gap alone
+          would lift conversion from 19% to ~26% (industry benchmark for premium audio at this price point).
+          That's an estimated +€7k/month in revenue, no extra inventory required.
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand 2: Bose -->
+    <div class="brand-detail-card" data-brand="2">
+      <div class="bdc">
+        <div class="bdc-head">
+          <div>
+            <div class="bdc-title-row">
+              <span class="bdc-title">Bose</span>
+              <span class="bdc-status bdc-status-healthy">Healthy</span>
+            </div>
+            <div class="bdc-meta">
+              <span>Scans <strong>429</strong></span>
+              <span>Buy intent <strong>203</strong></span>
+              <span>Conversion <strong>31%</strong></span>
+              <span>Revenue <strong>€13k</strong></span>
+              <span>Top SKU <strong>QC Ultra Headphones</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="bdc-reason">
+          Best in-store conversion rate of any brand, and a quiet workhorse. QuietComfort Ultra Headphones
+          alone account for 41% of Bose buy intent. Customers know what they want and just need to confirm.
+        </div>
+
+        <div class="bdc-grid">
+          <div>
+            <div class="bdc-col-head">What's working</div>
+            <div class="bdc-lead">Lowest decision cost in the store. Customers walk in knowing the brand.</div>
+            <div class="pill-list">
+              <span class="pill win">QC Ultra Headphones, fastest path from scan to checkout</span>
+              <span class="pill win">SoundLink Flex impulse-buy near checkout</span>
+              <span class="pill win">Trade-in offers convert 37% of comparison shoppers</span>
+            </div>
+          </div>
+          <div>
+            <div class="bdc-col-head">What to fix</div>
+            <div class="bdc-lead">Some products are dead weight, others are under-leveraged.</div>
+            <div class="pill-list">
+              <span class="pill pain">SoundLink Max scans poorly, customers prefer JBL Charge 5 at half the price</span>
+              <span class="pill pain">Smart Soundbar Ultra loses to Sonos Arc in 8 of 10 comparisons</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bdc-section">
+          <div class="bdc-col-head">Recommended action</div>
+          <div class="pill-list" style="margin-top: 8px;">
+            <span class="pill upsell">Rotate SoundLink Max out of the floor, replace with QC Ultra Earbuds</span>
+            <span class="pill upsell">Run a "trade your old headphones" weekend promo for QC Ultra</span>
+            <span class="pill upsell">De-emphasize Bose Soundbar, reallocate floor space to Sonos Arc</span>
+          </div>
+        </div>
+
+        <div class="bdc-summary">
+          Bose is the most efficient brand on the floor when measured in conversion per square foot.
+          Editing the lineup (drop the weak SKUs) would raise per-SKU velocity without changing total revenue.
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand 3: JBL -->
+    <div class="brand-detail-card" data-brand="3">
+      <div class="bdc">
+        <div class="bdc-head">
+          <div>
+            <div class="bdc-title-row">
+              <span class="bdc-title">JBL</span>
+              <span class="bdc-status bdc-status-critical">Critical</span>
+            </div>
+            <div class="bdc-meta">
+              <span>Scans <strong>334</strong></span>
+              <span>Buy intent <strong>87</strong></span>
+              <span>Conversion <strong>8%</strong></span>
+              <span>Revenue <strong>€4k</strong></span>
+              <span>Top SKU <strong>Boombox 3</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="bdc-reason">
+          The lowest-converting brand on the floor. Customers scan JBL for price-anchoring, then walk to
+          Sonos or Bose. JBL is doing the work of pulling traffic in, but losing the sale at decision time.
+          Fixing the framing fixes the brand.
+        </div>
+
+        <div class="bdc-grid">
+          <div>
+            <div class="bdc-col-head">What's working</div>
+            <div class="bdc-lead">Outdoor and rugged use cases, where JBL's legacy is strongest.</div>
+            <div class="pill-list">
+              <span class="pill win">Boombox 3 sells in summer, especially to weekend-trip buyers</span>
+              <span class="pill win">Charge 5 attaches well to phone cases at impulse counter</span>
+            </div>
+          </div>
+          <div>
+            <div class="bdc-col-head">What to fix</div>
+            <div class="bdc-lead">JBL is positioned as cheap. Reframe it as outdoor-specific, not "Sonos but cheaper."</div>
+            <div class="pill-list">
+              <span class="pill pain">Customers compare JBL to Sonos and walk to Sonos in 71% of cases</span>
+              <span class="pill pain">JBL Xtreme 3 has zero scans this week, in-store visibility issue</span>
+              <span class="pill pain">Floor staff don't pitch JBL, treat it as filler</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bdc-section">
+          <div class="bdc-col-head">Recommended action</div>
+          <div class="pill-list" style="margin-top: 8px;">
+            <span class="pill upsell">Move Boombox 3 next to Sonos Move 2 with a side-by-side comparison card</span>
+            <span class="pill upsell">Reframe JBL display as "Outdoor + Beach + BBQ", separate from home audio</span>
+            <span class="pill upsell">Run a JBL summer bundle (Charge 5 + travel case) at €229</span>
+          </div>
+        </div>
+
+        <div class="bdc-summary">
+          Don't drop JBL, reposition it. The customer base exists, the product fits a real use case,
+          but the floor narrative right now invites the wrong comparison. Reposition by Saturday and
+          re-measure in two weeks. Estimated lift if conversion moves from 8% to 14%: +€5.5k/month.
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand 4: B&O -->
+    <div class="brand-detail-card" data-brand="4">
+      <div class="bdc">
+        <div class="bdc-head">
+          <div>
+            <div class="bdc-title-row">
+              <span class="bdc-title">Bang &amp; Olufsen</span>
+              <span class="bdc-status bdc-status-watch">Watch</span>
+            </div>
+            <div class="bdc-meta">
+              <span>Scans <strong>144</strong></span>
+              <span>Buy intent <strong>51</strong></span>
+              <span>Conversion <strong>14%</strong></span>
+              <span>Revenue <strong>€4.5k</strong></span>
+              <span>Top SKU <strong>Beosound A9</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="bdc-reason">
+          B&O occupies the most shelf real estate per dollar of revenue in the store. Customers admire the
+          design, then balk at the price relative to Devialet. The Beoplay H95 is dead weight, but the
+          Beosound speakers are converting at premium prices when matched to the right buyer.
+        </div>
+
+        <div class="bdc-grid">
+          <div>
+            <div class="bdc-col-head">What's working</div>
+            <div class="bdc-lead">Design-first buyers convert at full price. The brand stands for something.</div>
+            <div class="pill-list">
+              <span class="pill win">Beosound A9 sells to interior-design-first buyers, full margin</span>
+              <span class="pill win">Beosound A1 attaches well to gift purchases</span>
+            </div>
+          </div>
+          <div>
+            <div class="bdc-col-head">What to fix</div>
+            <div class="bdc-lead">Mismatched SKU mix and floor positioning relative to Devialet.</div>
+            <div class="pill-list">
+              <span class="pill pain">Beoplay H95: 41 scans, 2% conversion, customers prefer Bose QC Ultra at half the price</span>
+              <span class="pill pain">Beosound Emerge in shadow of Sonos Era 100 (similar size, 2× price)</span>
+              <span class="pill pain">Customers ask why B&O when Devialet exists at similar price points</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bdc-section">
+          <div class="bdc-col-head">Recommended action</div>
+          <div class="pill-list" style="margin-top: 8px;">
+            <span class="pill upsell">Drop Beoplay H95 from the floor, redirect customers to Bose QC Ultra</span>
+            <span class="pill upsell">Reposition Beosound A9 next to interior-design moodboard, not next to Devialet</span>
+            <span class="pill upsell">Add a "design statement" shelf-talker that reframes price as longevity</span>
+          </div>
+        </div>
+
+        <div class="bdc-summary">
+          B&O isn't broken, it's miscategorized. Stop pitching it as "audio" and start pitching it as
+          "object you live with." Different buyer, different conversation, same SKU. Drop the headphones,
+          keep the speakers, free up 30% of the B&O wall for higher-velocity SKUs.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>SQU Intelligence · Generated for AUDIO HOUSE Hong Kong · Confidential</span>
+    <span>Powered by <a href="https://squ-template-chat.vercel.app/" target="_blank" rel="noopener">SQU</a></span>
+  </div>
+</div>
+
+<script>
+  const brands = [
+    { name: 'Sonos',           color: 'var(--teal)' },
+    { name: 'Devialet',        color: 'var(--teal)' },
+    { name: 'Bose',            color: 'var(--teal)' },
+    { name: 'JBL',             color: 'var(--burgundy)' },
+    { name: 'Bang & Olufsen',  color: 'var(--gold)' }
+  ];
+
+  const dashboardView = document.getElementById('dashboard-view');
+  const brandView     = document.getElementById('brand-view');
+  const filtersBar    = document.getElementById('filters');
+
+  filtersBar.innerHTML =
+    `<button class="filter-btn active" data-filter="all">All brands</button>` +
+    brands.map((b, i) =>
+      `<button class="filter-btn" data-filter="${i}"><span class="filter-dot" style="background: ${b.color};"></span>${b.name}</button>`
+    ).join('');
+
+  function showBrand(idx) {
+    dashboardView.classList.add('hidden');
+    brandView.classList.remove('hidden');
+    setFilter(idx);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function showDashboard() {
+    brandView.classList.add('hidden');
+    dashboardView.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function setFilter(filter) {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', String(b.getAttribute('data-filter')) === String(filter));
+    });
+    document.querySelectorAll('.brand-detail-card').forEach(card => {
+      const idx = card.getAttribute('data-brand');
+      const visible = filter === 'all' || String(filter) === String(idx);
+      card.classList.toggle('visible', visible);
+    });
+  }
+
+  document.querySelectorAll('.brand-row').forEach(row => {
+    row.addEventListener('click', () => {
+      showBrand(parseInt(row.getAttribute('data-brand'), 10));
+    });
+  });
+
+  filtersBar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    const filter = btn.getAttribute('data-filter');
+    setFilter(filter === 'all' ? 'all' : parseInt(filter, 10));
+  });
+</script>
+</body>
+</html>
